@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.final_project_draft.BookingRequestController"
+            prefWidth="1000"
+            prefHeight="750"
+            style="-fx-background-color: #F4F6F9;">
+
+    <top>
+        <VBox alignment="CENTER" spacing="8"
+              BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="25" bottom="15"/>
+            </padding>
+
+            <Label text="Booking Request Management"
+                   style="-fx-font-size: 25px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #243B55;"/>
+
+            <Label text="Create and Manage Customer Booking Requests"
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: #526477;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" alignment="CENTER">
+
+            <padding>
+                <Insets top="15" right="30" bottom="25" left="30"/>
+            </padding>
+
+            <GridPane hgap="15" vgap="15"
+                      maxWidth="650"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 10;
+                             -fx-padding: 25;">
+
+                <columnConstraints>
+                    <javafx.scene.layout.ColumnConstraints
+                            minWidth="130"/>
+                    <javafx.scene.layout.ColumnConstraints
+                            hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Request ID:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="requestIdField"
+                           promptText="Enter Request ID"
+                           maxWidth="Infinity"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Customer Name:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="customerNameField"
+                           promptText="Enter Customer Name"
+                           maxWidth="Infinity"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Event Date:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="eventDatePicker"
+                            promptText="Select Event Date"
+                            maxWidth="Infinity"
+                            GridPane.rowIndex="2"
+                            GridPane.columnIndex="1"/>
+
+                <Label text="Guest Count:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="guestCountField"
+                           promptText="Enter Number of Guests"
+                           maxWidth="Infinity"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Description:"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <TextArea fx:id="descriptionArea"
+                          promptText="Enter Booking Description"
+                          prefRowCount="3"
+                          wrapText="true"
+                          maxWidth="Infinity"
+                          GridPane.rowIndex="4"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <HBox spacing="12" alignment="CENTER">
+
+                <Button text="Add Request"
+                        onAction="#handleAddRequest"
+                        prefWidth="125"
+                        prefHeight="38"/>
+
+                <Button text="Update Request"
+                        onAction="#handleUpdateRequest"
+                        prefWidth="135"
+                        prefHeight="38"/>
+
+                <Button text="Delete Request"
+                        onAction="#handleDeleteRequest"
+                        prefWidth="125"
+                        prefHeight="38"/>
+
+                <Button text="Clear"
+                        onAction="#handleClear"
+                        prefWidth="90"
+                        prefHeight="38"/>
+
+            </HBox>
+
+            <Label text="Booking Request Records"
+                   style="-fx-font-size: 19px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #243B55;"/>
+
+            <TableView fx:id="bookingRequestTable"
+                       VBox.vgrow="ALWAYS"
+                       prefHeight="300"
+                       maxWidth="900">
+
+                <columns>
+
+                    <TableColumn fx:id="requestIdColumn"
+                                 text="Request ID"
+                                 prefWidth="120"/>
+
+                    <TableColumn fx:id="customerNameColumn"
+                                 text="Customer"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="eventDateColumn"
+                                 text="Event Date"
+                                 prefWidth="140"/>
+
+                    <TableColumn fx:id="guestCountColumn"
+                                 text="Guests"
+                                 prefWidth="110"/>
+
+                    <TableColumn fx:id="descriptionColumn"
+                                 text="Description"
+                                 prefWidth="330"/>
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

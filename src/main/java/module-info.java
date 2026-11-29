@@ -1,8 +1,9 @@
-module com.example.demo10 {
+module com.example.final_project_draft {
+
     requires javafx.controls;
     requires javafx.fxml;
 
+    exports com.example.final_project_draft;
 
-    opens com.example.demo10 to javafx.fxml;
-    exports com.example.demo10;
+    opens com.example.final_project_draft to javafx.fxml;
 }
