@@ -1,4 +1,4 @@
-package com.example.demo10;
+package com.example.Simulating_operations_of_a_Wedding_planner_and_organizer;
 
 import javafx.application.Application;
 

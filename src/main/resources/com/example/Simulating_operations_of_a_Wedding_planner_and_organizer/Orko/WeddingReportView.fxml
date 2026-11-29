@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14"
+      alignment="TOP_CENTER"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.Simulating_operations_of_a_Wedding_planner_and_organizer.Orko.WeddingReportController">
+
+    <padding>
+        <Insets top="20" right="25" bottom="20" left="25"/>
+    </padding>
+
+    <Label text="Wedding Event Report"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Select Event ID:"/>
+
+        <ComboBox fx:id="eventComboBox"
+                  promptText="Select Event"
+                  prefWidth="160"/>
+
+        <Button text="Load Data"
+                onAction="#handleLoadData"/>
+
+        <Button text="Refresh"
+                onAction="#handleRefresh"/>
+    </HBox>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Label fx:id="budgetLabel"
+               text="Total Budget: 0.00"/>
+
+        <Label fx:id="expenseLabel"
+               text="Total Expense: 0.00"/>
+
+        <Label fx:id="remainingLabel"
+               text="Remaining Budget: 0.00"/>
+    </HBox>
+
+    <Label text="Event and Expense Details"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="reportTable" prefHeight="250">
+        <columns>
+            <TableColumn fx:id="eventIdColumn"
+                         text="Event ID"
+                         prefWidth="75"/>
+
+            <TableColumn fx:id="eventNameColumn"
+                         text="Event Name"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="recordTypeColumn"
+                         text="Record Type"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="categoryColumn"
+                         text="Category"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="descriptionColumn"
+                         text="Description"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="amountColumn"
+                         text="Amount"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="dateColumn"
+                         text="Date"
+                         prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <Label text="Expense PieChart"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <PieChart fx:id="expensePieChart"
+              prefHeight="280"
+              prefWidth="550"/>
+
+    <HBox spacing="12" alignment="CENTER">
+        <Button text="Generate PieChart"
+                onAction="#handleGeneratePieChart"/>
+
+        <Button text="Save Report"
+                onAction="#handleSaveReport"
+                style="-fx-background-color: #27845B; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label fx:id="messageLabel"
+           text="Select an event and load its report data."
+           wrapText="true"/>
+
+</VBox>
