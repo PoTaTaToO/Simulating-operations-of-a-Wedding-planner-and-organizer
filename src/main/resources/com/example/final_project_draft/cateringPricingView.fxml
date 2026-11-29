@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.final_project_draft.CateringPricingController">
+
+    <top>
+        <Label text="Catering Pricing Management"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
+            <GridPane hgap="10" vgap="10">
+                <Label text="Pricing ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="pricingIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Package Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="packageNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Base Price:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="basePriceField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Additional Cost:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="additionalCostField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Total Price:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="totalPriceField" editable="false"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Calculate" onAction="#handleCalculate"/>
+                <Button text="Add Pricing" onAction="#handleAddPricing"/>
+                <Button text="Update Pricing" onAction="#handleUpdatePricing"/>
+                <Button text="Delete Pricing" onAction="#handleDeletePricing"/>
+                <Button text="Clear" onAction="#handleClear"/>
+            </HBox>
+
+            <TableView fx:id="pricingTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="pricingIdColumn" text="Pricing ID" prefWidth="100"/>
+                    <TableColumn fx:id="packageNameColumn" text="Package" prefWidth="150"/>
+                    <TableColumn fx:id="basePriceColumn" text="Base Price" prefWidth="120"/>
+                    <TableColumn fx:id="additionalCostColumn" text="Additional Cost" prefWidth="130"/>
+                    <TableColumn fx:id="totalPriceColumn" text="Total Price" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
