@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.final_project_draft.VenueRequirementController">
+
+    <top>
+        <Label text="Venue Requirement Management"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
+
+            <GridPane hgap="10" vgap="10">
+                <Label text="Requirement ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="requirementIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Venue Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="venueNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Requirement Type:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="requirementTypeField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Description:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextArea fx:id="descriptionArea" prefRowCount="3"
+                          GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Add Requirement" onAction="#handleAddRequirement"/>
+                <Button text="Update Requirement" onAction="#handleUpdateRequirement"/>
+                <Button text="Delete Requirement" onAction="#handleDeleteRequirement"/>
+                <Button text="Clear" onAction="#handleClear"/>
+            </HBox>
+
+            <TableView fx:id="requirementTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="requirementIdColumn" text="Requirement ID" prefWidth="130"/>
+                    <TableColumn fx:id="venueNameColumn" text="Venue Name" prefWidth="150"/>
+                    <TableColumn fx:id="requirementTypeColumn" text="Requirement Type" prefWidth="150"/>
+                    <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="250"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
