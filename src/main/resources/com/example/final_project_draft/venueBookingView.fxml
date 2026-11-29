@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.final_project_draft.VenueBookingController">
+
+    <top>
+        <Label text="Venue Booking Management"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
+
+            <GridPane hgap="10" vgap="10">
+                <Label text="Booking ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="bookingIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Customer Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="customerNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Venue:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="venueComboBox" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Booking Date:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="bookingDatePicker" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Guest Count:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="guestCountField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Add Booking" onAction="#handleAddBooking"/>
+                <Button text="Update Booking" onAction="#handleUpdateBooking"/>
+                <Button text="Delete Booking" onAction="#handleDeleteBooking"/>
+                <Button text="Clear" onAction="#handleClear"/>
+            </HBox>
+
+            <TableView fx:id="venueBookingTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="bookingIdColumn" text="Booking ID" prefWidth="100"/>
+                    <TableColumn fx:id="customerNameColumn" text="Customer" prefWidth="150"/>
+                    <TableColumn fx:id="venueColumn" text="Venue" prefWidth="150"/>
+                    <TableColumn fx:id="bookingDateColumn" text="Booking Date" prefWidth="130"/>
+                    <TableColumn fx:id="guestCountColumn" text="Guests" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
