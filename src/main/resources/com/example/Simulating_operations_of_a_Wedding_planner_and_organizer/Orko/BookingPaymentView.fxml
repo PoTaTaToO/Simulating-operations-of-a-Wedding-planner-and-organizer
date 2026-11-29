@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.Simulating_operations_of_a_Wedding_planner_and_organizer.Orko.BookingPaymentController"
+      spacing="18"
+      prefWidth="650"
+      style="-fx-background-color: #F5F7FB;">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <!-- Header -->
+    <VBox spacing="6">
+        <Label text="Booking &amp; Payment"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #243247;"/>
+
+        <Label text="Review your wedding booking cost and complete your payment."
+               wrapText="true"
+               style="-fx-font-size: 13px; -fx-text-fill: #718096;"/>
+    </VBox>
+
+    <!-- Cost Details -->
+    <VBox spacing="15"
+          style="-fx-background-color: white; -fx-background-radius: 12;">
+
+        <padding>
+            <Insets top="20" right="22" bottom="20" left="22"/>
+        </padding>
+
+        <Label text="Your Wedding Cost Details"
+               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #243247;"/>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Venue Cost"
+                   style="-fx-font-size: 15px;"/>
+            <Label fx:id="venueCostLabel"
+                   text="৳ 0.00"
+                   maxWidth="Infinity"
+                   alignment="CENTER_RIGHT"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Catering Cost"
+                   style="-fx-font-size: 15px;"/>
+            <Label fx:id="cateringCostLabel"
+                   text="৳ 0.00"
+                   maxWidth="Infinity"
+                   alignment="CENTER_RIGHT"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Decoration Cost"
+                   style="-fx-font-size: 15px;"/>
+            <Label fx:id="decorationCostLabel"
+                   text="৳ 0.00"
+                   maxWidth="Infinity"
+                   alignment="CENTER_RIGHT"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Other Services Cost"
+                   style="-fx-font-size: 15px;"/>
+            <Label fx:id="otherServicesCostLabel"
+                   text="৳ 0.00"
+                   maxWidth="Infinity"
+                   alignment="CENTER_RIGHT"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-border-color: #E5EAF2 transparent transparent transparent; -fx-border-width: 1;">
+
+            <padding>
+                <Insets top="15"/>
+            </padding>
+
+            <Label text="Total Amount"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #243247;"/>
+
+            <Label fx:id="totalAmountLabel"
+                   text="৳ 0.00"
+                   maxWidth="Infinity"
+                   alignment="CENTER_RIGHT"
+                   style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #D92772;"/>
+        </HBox>
+
+    </VBox>
+
+    <!-- Payment Method -->
+    <VBox spacing="12"
+          style="-fx-background-color: white; -fx-background-radius: 12;">
+
+        <padding>
+            <Insets top="20" right="22" bottom="20" left="22"/>
+        </padding>
+
+        <Label text="Payment Method"
+               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #243247;"/>
+
+        <VBox spacing="10"
+              style="-fx-background-color: #FFF3F8; -fx-background-radius: 10;">
+
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="bKash"
+                   style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #D92772;"/>
+
+            <Label text="Payment Number"
+                   style="-fx-font-size: 13px; -fx-text-fill: #718096;"/>
+
+            <Label text="018XXXXXXXX"
+                   style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #243247;"/>
+
+            <Label text="Please use the bKash number above for this demo payment."
+                   wrapText="true"
+                   style="-fx-font-size: 12px; -fx-text-fill: #718096;"/>
+        </VBox>
+
+        <Label text="After completing your payment, click the button below."
+               wrapText="true"
+               style="-fx-font-size: 13px; -fx-text-fill: #718096;"/>
+
+        <Button fx:id="markPaidButton"
+                text="Payment Done"
+                onAction="#handleMarkAsPaid"
+                maxWidth="Infinity"
+                style="-fx-background-color: #287A55; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 13 20 13 20; -fx-background-radius: 8;"/>
+
+    </VBox>
+
+    <!-- Further Queries -->
+    <VBox spacing="8"
+          style="-fx-background-color: #EAF0F8; -fx-background-radius: 10;">
+
+        <padding>
+            <Insets top="15" right="18" bottom="15" left="18"/>
+        </padding>
+
+        <Label text="Need Further Assistance?"
+               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #243247;"/>
+
+        <Label text="For any further queries regarding your booking, please contact:"
+               wrapText="true"
+               style="-fx-font-size: 12px; -fx-text-fill: #526176;"/>
+
+        <Label text="018XXXXXXXX"
+               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #243247;"/>
+
+    </VBox>
+
+</VBox>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="13"
+      alignment="TOP_CENTER"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.Simulating_operations_of_a_Wedding_planner_and_organizer.Orko.CateringSelectionController">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <Label text="Catering Package Selection"
+           style="-fx-font-size: 23px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="8" maxWidth="480">
+
+        <Label text="Select Package"/>
+        <ComboBox fx:id="cateringComboBox"
+                  promptText="Choose catering package"
+                  maxWidth="Infinity"/>
+
+        <Label text="Expected Guests"/>
+        <TextField fx:id="guestCountField"
+                   promptText="Number of guests"/>
+
+        <Label text="Special Food Requirements"/>
+        <TextField fx:id="specialFoodField"
+                   promptText="Vegetarian, halal, allergy requirements..."/>
+
+        <Label text="Package Details"/>
+        <Label fx:id="packageDetailsLabel"
+               text="Select a package to see its details."
+               wrapText="true"/>
+
+    </VBox>
+
+    <Button text="Select and Save Package"
+            onAction="#handleSelectCatering"
+            style="-fx-background-color: #27845B; -fx-text-fill: white;"/>
+
+    <Label fx:id="messageLabel"
+           text="Select a suitable catering package."
+           wrapText="true"/>
+
+</VBox>

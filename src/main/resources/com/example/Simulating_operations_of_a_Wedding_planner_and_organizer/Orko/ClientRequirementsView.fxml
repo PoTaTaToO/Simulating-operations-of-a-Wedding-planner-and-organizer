@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14"
+      alignment="TOP_CENTER"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.Simulating_operations_of_a_Wedding_planner_and_organizer.Orko.ClientRequirementsController">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <Label text="Client Requirements Review"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="8" maxWidth="600">
+
+        <Label text="Client ID"/>
+        <TextField fx:id="clientIdField"
+                   editable="false"/>
+
+        <Label text="Client Name"/>
+        <TextField fx:id="clientNameField"
+                   editable="false"/>
+
+        <Label text="Wedding Plan ID"/>
+        <TextField fx:id="planIdField"
+                   editable="false"/>
+
+        <Label text="Submitted Requirements"/>
+        <TextArea fx:id="requirementsArea"
+                  editable="false"
+                  wrapText="true"
+                  prefRowCount="9"/>
+
+        <Label text="Planner Decision"/>
+        <ComboBox fx:id="reviewStatusComboBox"
+                  promptText="Select decision"
+                  maxWidth="Infinity"/>
+
+        <Label text="Planner Note (Optional)"/>
+        <TextArea fx:id="reviewNoteArea"
+                  promptText="Write a note or discussion request..."
+                  wrapText="true"
+                  prefRowCount="4"/>
+
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER">
+        <Button text="Save Review"
+                onAction="#handleSaveReview"
+                style="-fx-background-color: #27845B; -fx-text-fill: white;"/>
+
+        <Button text="Refresh"
+                onAction="#handleRefresh"/>
+    </HBox>
+
+    <Label fx:id="messageLabel"
+           text="Review the client's wedding plan requirements."
+           wrapText="true"/>
+
+</VBox>
