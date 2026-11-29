@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.final_project_draft.CateringDataController">
+
+    <top>
+        <Label text="Catering Data Management"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Load Data" onAction="#handleLoadData"/>
+                <Button text="Save Data" onAction="#handleSaveData"/>
+                <Button text="Delete Data" onAction="#handleDeleteData"/>
+            </HBox>
+
+            <TextArea fx:id="dataTextArea"
+                      promptText="Catering data will appear here..."
+                      prefHeight="350"
+                      prefWidth="600"
+                      wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

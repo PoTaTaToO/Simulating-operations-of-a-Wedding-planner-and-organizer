@@ -1,21 +1,14 @@
-
-module com.example.Simulating_operations_of_a_Wedding_planner_and_organizer {
-
+module csc213.weddingplanner {
     requires javafx.controls;
     requires javafx.fxml;
 
-    // Open main package for JavaFX FXML
-    opens com.example.Simulating_operations_of_a_Wedding_planner_and_organizer
-            to javafx.fxml;
+    opens csc213.weddingplanner to javafx.fxml;
+    opens csc213.weddingplanner.nonuser to javafx.base;
+    opens csc213.weddingplanner.user to javafx.base;
+    opens csc213.weddingplanner.utility to javafx.base;
 
-    // Export main package
-    exports com.example.Simulating_operations_of_a_Wedding_planner_and_organizer;
-
-    // Allow JavaFX to access MainApp
-    exports com.example.Simulating_operations_of_a_Wedding_planner_and_organizer.Orko
-            to javafx.graphics;
-
-    // Allow FXML to access classes in Orko
-    opens com.example.Simulating_operations_of_a_Wedding_planner_and_organizer.Orko
-            to javafx.fxml;
+    exports csc213.weddingplanner;
+    exports csc213.weddingplanner.nonuser;
+    exports csc213.weddingplanner.user;
+    exports csc213.weddingplanner.utility;
 }

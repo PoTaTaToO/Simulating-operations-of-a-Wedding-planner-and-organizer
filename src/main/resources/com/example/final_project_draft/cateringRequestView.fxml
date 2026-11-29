@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.final_project_draft.CateringRequestController">
+
+    <top>
+        <Label text="Catering Request Management"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
+            <GridPane hgap="10" vgap="10">
+                <Label text="Request ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="requestIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Customer Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="customerNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Event Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="eventDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Guest Count:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="guestCountField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Requirements:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextArea fx:id="requirementsArea" prefRowCount="3"
+                          GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Add Request" onAction="#handleAddRequest"/>
+                <Button text="Update Request" onAction="#handleUpdateRequest"/>
+                <Button text="Delete Request" onAction="#handleDeleteRequest"/>
+                <Button text="Clear" onAction="#handleClear"/>
+            </HBox>
+
+            <TableView fx:id="cateringRequestTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="requestIdColumn" text="Request ID" prefWidth="100"/>
+                    <TableColumn fx:id="customerNameColumn" text="Customer" prefWidth="150"/>
+                    <TableColumn fx:id="eventDateColumn" text="Event Date" prefWidth="120"/>
+                    <TableColumn fx:id="guestCountColumn" text="Guests" prefWidth="100"/>
+                    <TableColumn fx:id="requirementsColumn" text="Requirements" prefWidth="250"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

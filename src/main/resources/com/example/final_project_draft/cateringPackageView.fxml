@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.final_project_draft.CateringPackageController">
+
+    <top>
+        <Label text="Catering Package Management"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
+            <GridPane hgap="10" vgap="10">
+                <Label text="Package ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="packageIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Package Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="packageNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Description:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextArea fx:id="descriptionArea" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Price:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="priceField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Guest Capacity:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="guestCapacityField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Add Package" onAction="#handleAddPackage"/>
+                <Button text="Update Package" onAction="#handleUpdatePackage"/>
+                <Button text="Delete Package" onAction="#handleDeletePackage"/>
+                <Button text="Clear" onAction="#handleClear"/>
+            </HBox>
+
+            <TableView fx:id="packageTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="packageIdColumn" text="Package ID" prefWidth="100"/>
+                    <TableColumn fx:id="packageNameColumn" text="Package Name" prefWidth="150"/>
+                    <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="200"/>
+                    <TableColumn fx:id="priceColumn" text="Price" prefWidth="100"/>
+                    <TableColumn fx:id="guestCapacityColumn" text="Guest Capacity" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
