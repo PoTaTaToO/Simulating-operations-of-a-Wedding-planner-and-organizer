@@ -46,10 +46,13 @@ public class Main extends Application {
             alert.setContentText(e.getMessage());
 
             alert.showAndWait();
+            System.out.println(",");
 
             e.printStackTrace();
         }
     }
+
+
 
     public static void main(String[] args) {
         launch(args);
