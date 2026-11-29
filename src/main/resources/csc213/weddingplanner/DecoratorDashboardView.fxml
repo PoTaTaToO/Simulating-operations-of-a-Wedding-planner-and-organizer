@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="csc213.weddingplanner.DecoratorDashboardController"
+            prefHeight="560.0" prefWidth="780.0">
+
+    <TabPane layoutX="14.0" layoutY="14.0" prefHeight="532.0" prefWidth="752.0" tabClosingPolicy="UNAVAILABLE">
+        <!-- Goal 1: Create Decoration Theme Package -->
+        <Tab text="G1: Theme Package">
+            <AnchorPane>
+                <TextField fx:id="pkgNameField" layoutX="24.0" layoutY="24.0" prefWidth="280.0" promptText="Theme Package Name"/>
+                <TextField fx:id="pkgDescField" layoutX="24.0" layoutY="64.0" prefWidth="280.0" promptText="Theme Description"/>
+                <TextField fx:id="pkgPriceField" layoutX="24.0" layoutY="104.0" prefWidth="280.0" promptText="Base Price"/>
+                <TextField fx:id="pkgItemsField" layoutX="24.0" layoutY="144.0" prefWidth="280.0" promptText="Included Decor Items"/>
+                <Button layoutX="24.0" layoutY="188.0" text="Create Package" onAction="#onCreatePackage"/>
+                <ListView fx:id="decorPackageListView" layoutX="330.0" layoutY="24.0" prefHeight="240.0" prefWidth="390.0"/>
+            </AnchorPane>
+        </Tab>
+
+        <!-- Goal 2 & Goal 8: Booking Requests + Reviews/Replies -->
+        <Tab text="G2 &amp; G8: Bookings &amp; Reviews">
+            <AnchorPane>
+                <ComboBox fx:id="decorBookingComboBox" layoutX="24.0" layoutY="24.0" prefWidth="300.0" promptText="Select Wedding Booking"/>
+                <Button layoutX="24.0" layoutY="68.0" text="Accept Booking" onAction="#onAcceptBooking"/>
+                <Button layoutX="150.0" layoutY="68.0" text="Decline Booking" onAction="#onDeclineBooking"/>
+                <Label fx:id="reviewSummaryLabel" layoutX="24.0" layoutY="120.0" text="Client Review: -"/>
+                <TextField fx:id="reviewReplyField" layoutX="24.0" layoutY="155.0" prefWidth="340.0" promptText="Write reply to client review"/>
+                <Button layoutX="24.0" layoutY="198.0" text="Post Reply (G8)" onAction="#onPostReply"/>
+            </AnchorPane>
+        </Tab>
+
+        <!-- Goal 3 & Goal 7: Custom Plan + Final Invoice -->
+        <Tab text="G3 &amp; G7: Custom Plan &amp; Invoice">
+            <AnchorPane>
+                <TextField fx:id="customDecorAddOnField" layoutX="24.0" layoutY="24.0" prefWidth="280.0" promptText="Custom Decor Add-on Cost"/>
+                <Button layoutX="24.0" layoutY="66.0" text="Save Custom Plan (G3)" onAction="#onSaveCustomPlan"/>
+                <TextField fx:id="invoiceExtraField" layoutX="24.0" layoutY="130.0" prefWidth="280.0" promptText="Extra Charges"/>
+                <TextField fx:id="invoiceDiscountField" layoutX="24.0" layoutY="170.0" prefWidth="280.0" promptText="Discount % (0-50)"/>
+                <Button layoutX="24.0" layoutY="212.0" text="Generate Final Invoice (G7)" onAction="#onGenerateInvoice"/>
+            </AnchorPane>
+        </Tab>
+
+        <!-- Goal 4, Goal 5 & Goal 6: Inventory, Crew & Setup Progress -->
+        <Tab text="G4-G6: Stock, Crew &amp; Setup">
+            <AnchorPane>
+                <ComboBox fx:id="inventoryItemComboBox" layoutX="24.0" layoutY="24.0" prefWidth="280.0" promptText="Select Inventory Item"/>
+                <TextField fx:id="inventoryQtyField" layoutX="24.0" layoutY="64.0" prefWidth="280.0" promptText="New Stock Quantity"/>
+                <Button layoutX="24.0" layoutY="104.0" text="Update Stock (G4)" onAction="#onUpdateStock"/>
+                <TextField fx:id="setupCrewField" layoutX="24.0" layoutY="160.0" prefWidth="320.0" promptText="Setup Lead &amp; Crew Members"/>
+                <Button layoutX="24.0" layoutY="200.0" text="Assign Setup Crew (G5)" onAction="#onAssignSetupCrew"/>
+                <ComboBox fx:id="setupStageComboBox" layoutX="24.0" layoutY="255.0" prefWidth="260.0" promptText="Setup Progress Stage"/>
+                <TextField fx:id="setupPhotoField" layoutX="24.0" layoutY="295.0" prefWidth="320.0" promptText="Setup Photo File Path"/>
+                <Button layoutX="24.0" layoutY="335.0" text="Update Setup Progress (G6)" onAction="#onUpdateSetupProgress"/>
+            </AnchorPane>
+        </Tab>
+    </TabPane>
+</AnchorPane>
